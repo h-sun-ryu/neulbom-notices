@@ -225,8 +225,19 @@ SUBJECT_RULES = [
               "목관", "현악", "첼로", "드럼", "악기", "리코더", "난타", "밴드", "농악", "사물놀이",
               "국악", "모둠북", "장구", "단소", "칼림바", "해금", "대금", "소금", "피리", "거문고",
               "아쟁", "성악", "보컬", "뮤지컬", "실용음악"]),
-    ("과학", ["과학", "실험", "생명", "융합", "스팀", "발명", "생태", "천문", "우주"]),
+    ("과학", ["과학", "실험", "생명", "생명탐구", "융합", "스팀", "발명", "생태", "천문", "우주"]),
 ]
+
+
+def _enrich_title(title, req=""):
+    if not req or _match_subject_rules(title) is not None:
+        return title
+    m = re.search(r"(?:방과후|맞춤형)\s*프로그램\s*\(([^)]+)\)", req)
+    if m:
+        prog = m.group(1).strip()
+        if prog and len(prog) <= 24 and prog not in title and not re.search(r"주\s*\d+회", prog):
+            return f"[{prog}] {title}"
+    return title
 
 
 def _match_subject_rules(text):
@@ -1760,9 +1771,11 @@ def build_hub_notices(rows, cache):
         else:
             rec = doc_result = interview = result = None
         cat = " ".join(x for x in (d.get("category") or "", d.get("linked_subject") or "") if x) if d else ""
-        subj = classify_subject(row[1], cat, (d.get("requirements") or "") if d else "") if d else row[11]
+        req = (d.get("requirements") or "") if d else ""
+        subj = classify_subject(row[1], cat, req) if d else row[11]
+        title = _enrich_title(row[1], req) if d else row[1]
         # 0..11 목록 행 · 12 요일 · 13 접수 · 14 면접 · 15 최종발표 · 16(첨부 없음: 원문 링크로 대체) · 17 서류발표
-        out.append([row[0], row[1], row[2], row[3], row[4], row[5], row[6], row[7], row[8],
+        out.append([row[0], title, row[2], row[3], row[4], row[5], row[6], row[7], row[8],
                     row[9], row[10], subj, days, rec, interview, result, [], doc_result])
     return out
 
