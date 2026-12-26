@@ -193,43 +193,72 @@ def fetch_all_rows():
 SUBJECT_RULES = [
     ("체육", ["음악줄넘기", "줄넘기", "배드민턴", "뉴스포츠", "스포츠", "놀이체육", "체육놀이", "체육",
               "축구", "풋살", "농구", "야구", "티볼", "태권도", "요가", "체조", "스태킹", "활쏘기",
-              "신체활용"]),
-    ("로봇과학", ["로봇"]),
+              "신체활용", "검도", "외발자전거", "탁구", "피구", "플로어볼", "배구", "수영", "인라인",
+              "스케이트", "승마", "골프", "양궁", "씨름", "유도", "합기도", "클라이밍", "자전거"]),
+    ("로봇과학", ["로봇", "로보틱스"]),
     ("3D펜", ["3d펜", "3d프린", "3디펜"]),
     ("항공드론", ["드론", "항공"]),
-    ("코딩", ["코딩", "프로그래밍", "소프트웨어", "인공지능", "ai놀이", "ai "]),
-    ("컴퓨터", ["컴퓨터", "오피스", "문서작성", "엑셀", "파워포인트", "컴활", "정보화"]),
+    ("코딩", ["코딩", "프로그래밍", "소프트웨어", "인공지능", "ai놀이", "ai코딩", "ai융합",
+              "ai교육", "ai체험", "생성형ai", "엔트리", "스크래치", "파이썬", "메타버스"]),
+    ("컴퓨터", ["컴퓨터", "오피스", "문서작성", "엑셀", "파워포인트", "컴활", "정보화", "한컴", "타자"]),
     ("바둑·체스", ["바둑", "체스"]),
     ("주산·암산", ["주산", "암산"]),
     ("한자", ["한자", "한문"]),
     ("중국어", ["중국어"]),
     ("영어", ["영어", "english"]),
-    ("논술", ["논술", "독서", "책놀이", "그림책", "동화", "토론"]),
+    ("논술", ["논술", "독서", "책놀이", "그림책", "동화", "토론", "스피치", "글쓰기", "문해력",
+              "독해", "국어"]),
     ("역사", ["역사", "한국사"]),
     ("창의수학", ["수학"]),
-    ("요리", ["요리", "쿠킹", "쿠키"]),
-    ("보드게임", ["보드게임", "보드부", "창의보드", "퍼즐", "큐브"]),
-    ("미술", ["미술", "회화", "캘리그래피", "pop", "일러스트", "손글씨", "바른글씨"]),
-    ("공예", ["공예", "종이접기", "종이놀이", "클레이", "북아트", "만들기", "칼라믹스"]),
-    ("댄스", ["댄스", "힙합", "발레", "무용", "k-pop"]),
+    ("요리", ["요리", "쿠킹", "쿠키", "제과", "제빵", "베이킹", "푸드아트"]),
+    ("보드게임", ["보드게임", "보드부", "창의보드", "퍼즐", "큐브", "전래놀이", "전통놀이",
+              "교실놀이", "창의놀이"]),
+    ("미술", ["미술", "회화", "캘리그래피", "캘리그라피", "pop", "일러스트", "손글씨", "바른글씨",
+              "웹툰", "만화", "캐릭터", "드로잉", "수채화", "아크릴", "소묘", "조소",
+              "미디어디자인", "디자인"]),
+    ("공예", ["공예", "종이접기", "종이놀이", "클레이", "북아트", "만들기", "칼라믹스",
+              "창의블럭", "창의블록", "블럭", "블록", "레고", "목공", "비즈", "레진", "라탄",
+              "업사이클", "양말목", "미니어처", "점토", "가죽"]),
+    ("댄스", ["댄스", "힙합", "발레", "무용", "k-pop", "케이팝", "kpop", "치어리딩"]),
     ("음악", ["음악", "바이올린", "피아노", "플루트", "플룻", "플릇", "가야금", "통기타", "기타부",
               "색소폰", "타악기", "우쿨렐레", "우쿠렐레", "오카리나", "오케스트라", "합창", "금관",
-              "목관", "현악", "첼로", "드럼", "악기", "리코더", "난타"]),
-    ("과학", ["과학", "실험", "생명", "융합", "스팀"]),
+              "목관", "현악", "첼로", "드럼", "악기", "리코더", "난타", "밴드", "농악", "사물놀이",
+              "국악", "모둠북", "장구", "단소", "칼림바", "해금", "대금", "소금", "피리", "거문고",
+              "아쟁", "성악", "보컬", "뮤지컬", "실용음악"]),
+    ("과학", ["과학", "실험", "생명", "융합", "스팀", "발명", "생태", "천문", "우주"]),
 ]
 
 
-def classify_subject(title, category=""):
-    t = re.sub(r"\s+", "", title or "").lower()
-    c = category or ""
+def _match_subject_rules(text):
+    t = re.sub(r"\s+", "", text or "").lower()
+    if not t:
+        return None
     if "통기타" in t or "기타부" in t:
-        return SUBJECTS.index("음악")
-    if "기타" in t and "음악" in c:
         return SUBJECTS.index("음악")
     for subj, kws in SUBJECT_RULES:
         for k in kws:
             if k.replace(" ", "") in t:
                 return SUBJECTS.index(subj)
+    return None
+
+
+def classify_subject(title, category="", req=""):
+    t = re.sub(r"\s+", "", title or "").lower()
+    c = category or ""
+    if "기타" in t and "음악" in c:
+        return SUBJECTS.index("음악")
+    hit = _match_subject_rules(title)
+    if hit is not None:
+        return hit
+    if req:
+        for m in re.findall(r"(?:방과후|맞춤형)?\s*프로그램\s*\(([^)]+)\)", req):
+            hit = _match_subject_rules(m)
+            if hit is not None:
+                return hit
+        head = " ".join((req or "").splitlines()[:2])
+        hit = _match_subject_rules(head)
+        if hit is not None:
+            return hit
     if "체육" in c:
         return SUBJECTS.index("체육")
     if "음악" in c:
@@ -238,8 +267,20 @@ def classify_subject(title, category=""):
         return SUBJECTS.index("미술")
     if "과학" in c:
         return SUBJECTS.index("과학")
-    if "디지털" in c:
+    if "수학" in c:
+        return SUBJECTS.index("창의수학")
+    if "영어" in c:
+        return SUBJECTS.index("영어")
+    if "한자" in c or "한문" in c:
+        return SUBJECTS.index("한자")
+    if "중국어" in c:
+        return SUBJECTS.index("중국어")
+    if "바둑" in c:
+        return SUBJECTS.index("바둑·체스")
+    if "디지털" in c or "코딩" in c or "소프트웨어" in c:
         return SUBJECTS.index("코딩")
+    if "컴퓨터" in c:
+        return SUBJECTS.index("컴퓨터")
     if "문학" in c or "독서" in c:
         return SUBJECTS.index("논술")
     if "역사" in c:
@@ -1705,6 +1746,7 @@ def build_hub_notices(rows, cache):
     for row in rows:
         nid = row[0]
         ent = (cache.get("hub") or {}).get(nid) or {}
+        d = ent.get("d") if isinstance(ent.get("d"), dict) else {}
         af = ent.get("f") if isinstance(ent.get("f"), dict) else {}
         dd = ent.get("days") or ""
         days = dd if dd else (af.get("days") or None)
@@ -1717,9 +1759,11 @@ def build_hub_notices(rows, cache):
             result = af.get("result") or ""
         else:
             rec = doc_result = interview = result = None
+        cat = " ".join(x for x in (d.get("category") or "", d.get("linked_subject") or "") if x) if d else ""
+        subj = classify_subject(row[1], cat, (d.get("requirements") or "") if d else "") if d else row[11]
         # 0..11 목록 행 · 12 요일 · 13 접수 · 14 면접 · 15 최종발표 · 16(첨부 없음: 원문 링크로 대체) · 17 서류발표
         out.append([row[0], row[1], row[2], row[3], row[4], row[5], row[6], row[7], row[8],
-                    row[9], row[10], row[11], days, rec, interview, result, [], doc_result])
+                    row[9], row[10], subj, days, rec, interview, result, [], doc_result])
     return out
 
 
