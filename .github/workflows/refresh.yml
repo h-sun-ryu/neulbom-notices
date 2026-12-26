@@ -1,0 +1,97 @@
+# 광주·전남 늘봄 공고 — 공고 데이터 자동 갱신 + GitHub Pages 배포
+#
+# • 매일 06:00 · 12:00 (KST) 에 한 번씩, 그리고 Actions 화면의 "Run workflow" 로 수동 실행
+# • scripts/update_data.py 가 늘봄허브·신나는 방과후에서 새 공고를 모아
+#   data/notices.json · data/yoy.json 을 다시 만든다 (캐시는 scripts/state/)
+# • 바뀐 파일이 있으면 봇 계정으로 커밋·푸시한 뒤, 그 내용을 GitHub Pages 로 배포한다
+#
+# 준비(저장소 설정):
+#   1) Settings → Pages → Build and deployment → Source: "GitHub Actions"
+#   2) Settings → Actions → General → Workflow permissions:
+#      "Read and write permissions" (또는 아래 contents: write 권한이 허용되는 설정)
+name: 늘봄 공고 데이터 자동 갱신 · GitHub Pages
+
+on:
+  schedule:
+    # 06:00 KST = 21:00 UTC (전날) / 12:00 KST = 03:00 UTC
+    - cron: '0 21,3 * * *'
+  workflow_dispatch:
+
+# 실행이 겹쳐서 같은 파일을 동시에 커밋하지 않도록 한 줄로 세운다
+concurrency:
+  group: neulbom-pages-refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    name: 공고 수집 · 데이터 갱신
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v4
+
+      - name: 파이썬 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 의존성 설치
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests lxml pymupdf pypdf openpyxl python-docx
+
+      - name: 공고 수집 및 데이터 갱신
+        # 한 번에 80건까지, 최대 10분 안에서 상세·첨부를 새로 수집한다
+        run: python scripts/update_data.py --max-new 80 --time-budget 600
+
+      - name: 변경분이 있으면 커밋 · 푸시
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/notices.json data/yoy.json scripts/state/
+          if git diff --cached --quiet; then
+            echo "변경분 없음 — 커밋하지 않습니다"
+          else
+            git commit -m "chore: 늘봄 공고 데이터 자동 갱신 ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST)"
+            git push
+          fi
+
+  deploy:
+    name: GitHub Pages 배포
+    needs: update
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 저장소 받기 (방금 커밋된 기본 브랜치 최신 내용)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: 배포할 정적 사이트 모으기
+        run: |
+          mkdir -p _site
+          cp index.html og-banner.png _site/
+          cp -r data _site/data
+
+      - name: Pages 설정
+        uses: actions/configure-pages@v5
+
+      - name: Pages 아티팩트 업로드
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Pages 배포
+        id: deployment
+        uses: actions/deploy-pages@v4
