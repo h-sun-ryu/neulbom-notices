@@ -27,6 +27,7 @@ import shutil
 import zipfile
 import tempfile
 import argparse
+import uuid
 import datetime
 import subprocess
 import xml.etree.ElementTree as ET
@@ -1752,6 +1753,20 @@ def after_rows_from_prev(prev):
 # 산출물 만들기
 # ==========================================================================
 
+_UUID1_EPOCH_DIFF = 122192928000000000
+
+
+def _hub_reg_date(nid):
+    try:
+        u = uuid.UUID(nid)
+        if u.version == 1:
+            ts = (u.time - _UUID1_EPOCH_DIFF) / 1e7
+            return datetime.datetime.fromtimestamp(ts, KST).strftime("%Y-%m-%d")
+    except Exception:
+        pass
+    return ""
+
+
 def build_hub_notices(rows, cache):
     out = []
     for row in rows:
@@ -1774,9 +1789,9 @@ def build_hub_notices(rows, cache):
         req = (d.get("requirements") or "") if d else ""
         subj = classify_subject(row[1], cat, req) if d else row[11]
         title = _enrich_title(row[1], req) if d else row[1]
-        # 0..11 목록 행 · 12 요일 · 13 접수 · 14 면접 · 15 최종발표 · 16(첨부 없음: 원문 링크로 대체) · 17 서류발표
+        # 0..11 목록 행 · 12 요일 · 13 접수 · 14 면접 · 15 최종발표 · 16(첨부 없음: 원문 링크로 대체) · 17 서류발표 · 18 등록일
         out.append([row[0], title, row[2], row[3], row[4], row[5], row[6], row[7], row[8],
-                    row[9], row[10], subj, days, rec, interview, result, [], doc_result])
+                    row[9], row[10], subj, days, rec, interview, result, [], doc_result, _hub_reg_date(row[0])])
     return out
 
 

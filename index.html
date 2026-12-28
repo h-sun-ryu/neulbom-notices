@@ -179,6 +179,26 @@ h1{margin:0;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-.02e
 
 .resultline{margin:14px 2px 8px;font-size:13px;color:var(--quiet)}
 .resultline b{color:var(--text);font-weight:700}
+.result-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 2px 8px}
+.result-row .resultline{margin:0;min-width:0}
+.sort-pills{display:inline-flex;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:2px;gap:2px;flex-shrink:0}
+.sort-pills[hidden]{display:none}
+.sort-btn{border:0;background:transparent;color:var(--quiet);font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;cursor:pointer;line-height:1;font-family:inherit;white-space:nowrap}
+.sort-btn.on{background:var(--accent);color:var(--on-key)}
+.new-badge{
+  display:inline-flex;align-items:center;gap:3px;
+  padding:2px 7px;border-radius:999px;
+  font-size:11px;font-weight:800;letter-spacing:-.01em;line-height:1.25;
+  color:#fff;background:linear-gradient(135deg,#FF4D6D,#FF7A00);
+  box-shadow:0 0 0 0 rgba(255,77,109,.55);
+  animation:newPulse 1.8s ease-in-out infinite;
+  vertical-align:middle;flex-shrink:0;
+}
+@keyframes newPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(255,77,109,.5);transform:scale(1)}
+  50%{box-shadow:0 0 0 5px rgba(255,77,109,0);transform:scale(1.04)}
+}
+@media (prefers-reduced-motion:reduce){.new-badge{animation:none}}
 
 /* ---------- list ---------- */
 #list{display:flex;flex-direction:column;gap:10px}
@@ -428,7 +448,13 @@ body[data-tab="yoy"] #yoyPanel{display:block}
     <div class="chips" id="dayChips"></div>
   </div>
 
-  <p class="resultline" id="resultline"></p>
+  <div class="result-row">
+    <p class="resultline" id="resultline"></p>
+    <div class="sort-pills" id="sortPills" role="group" aria-label="정렬">
+      <button class="sort-btn on" type="button" data-sort="latest">최신순</button>
+      <button class="sort-btn" type="button" data-sort="school">학교이름순</button>
+    </div>
+  </div>
   <main id="list"></main>
   <div class="empty" id="empty" hidden></div>
 </div>
@@ -468,6 +494,7 @@ body[data-tab="yoy"] #yoyPanel{display:block}
     days: new Set(),     // 1..7
     query: '',
     favOnly: false,
+    sort: 'latest',
     favs: new Set(),
     openSchools: new Set()
   };
@@ -779,9 +806,23 @@ body[data-tab="yoy"] #yoyPanel{display:block}
     '</a>';
   }
 
+  function kstToday(){
+    var now = new Date(Date.now() + 9 * 3600000);
+    var y = now.getUTCFullYear();
+    var m = String(now.getUTCMonth() + 1).padStart(2, '0');
+    var d = String(now.getUTCDate()).padStart(2, '0');
+    return {ymd: y + '-' + m + '-' + d, day: now.getUTCDate()};
+  }
+  function newBadgeHTML(regDate){
+    if (!regDate) return '';
+    var t = kstToday();
+    if (regDate !== t.ymd) return '';
+    return '<span class="new-badge">' + t.day + '일 NEW</span>';
+  }
+
   function cardHTML(n){
     var id = n[0], title = n[1], school = n[2], district = n[3], reg = n[4], st = n[5];
-    var start = n[6], end = n[7], cap = n[9], applied = n[10], subj = n[11], days = n[12];
+    var start = n[6], end = n[7], cap = n[9], applied = n[10], subj = n[11], days = n[12], regDate = n[18];
     var fav = S.favs.has(id);
     var locText = schoolLocText(schoolInfoOf(school));
     var locHtml = locText ? '<div class="school-loc">' + esc(locText) + '</div>' : '';
@@ -791,6 +832,7 @@ body[data-tab="yoy"] #yoyPanel{display:block}
         '<div class="card-body">' +
           '<div class="row1">' +
             '<span class="school">' + esc(school) + '</span>' +
+            newBadgeHTML(regDate) +
             '<span class="badge st' + st + '">' + esc(STATUS[st] || '') + '</span>' +
           '</div>' +
           locHtml +
@@ -833,6 +875,7 @@ body[data-tab="yoy"] #yoyPanel{display:block}
         '<div class="card-body">' +
           '<div class="row1">' +
             '<span class="school">' + esc(school) + '</span>' +
+            newBadgeHTML(reg) +
             '<span class="badge st' + st + '">' + esc(STATUS[st] || '') + '</span>' +
           '</div>' +
           locHtml +
@@ -875,8 +918,11 @@ body[data-tab="yoy"] #yoyPanel{display:block}
     var subjs = [];
     var seen = new Set();
     var openCnt = 0, soonCnt = 0;
+    var todayYmd = kstToday().ymd;
+    var hasNew = false;
     for (var i = 0; i < g.items.length; i++){
       var it = g.items[i];
+      if (it[18] === todayYmd) hasNew = true;
       if (it[5] === 0) openCnt += 1;
       else if (it[5] === 1) soonCnt += 1;
       var nsubs = noticeSubjects(it);
@@ -905,6 +951,7 @@ body[data-tab="yoy"] #yoyPanel{display:block}
           '<div class="sg-main">' +
             '<div class="sg-top">' +
               '<span class="sg-name">' + esc(g.school) + '</span>' +
+              (hasNew ? newBadgeHTML(todayYmd) : '') +
               (subLabel ? '<span class="sg-dist">' + esc(subLabel) + '</span>' : '') +
             '</div>' +
             (meta ? '<div class="sg-meta">' + esc(meta) + '</div>' : '') +
@@ -922,15 +969,27 @@ body[data-tab="yoy"] #yoyPanel{display:block}
     var list = selectNotices();
     var listEl = $('list');
     var emptyEl = $('empty');
+    var sortEl = $('sortPills');
+    if (sortEl){
+      sortEl.hidden = false;
+      var sBtns = sortEl.querySelectorAll('[data-sort]');
+      for (var sb = 0; sb < sBtns.length; sb++) sBtns[sb].classList.toggle('on', sBtns[sb].getAttribute('data-sort') === S.sort);
+    }
     var html = '';
     var grouped = ((S.tab === 'hub' || S.tab === 'after') && S.subject === -1);
     var schoolCount = 0;
     if (grouped){
       var groups = groupBySchool(list);
+      if (S.sort === 'school'){
+        groups.sort(function(a, b){ return (a.school || '').localeCompare(b.school || '', 'ko'); });
+      }
       schoolCount = groups.length;
       for (var i = 0; i < groups.length; i++) html += schoolGroupHTML(groups[i]);
     } else {
-      for (var i = 0; i < list.length; i++) html += cardFor(list[i]);
+      var sorted = (S.sort === 'school')
+        ? list.slice().sort(function(a, b){ return (a[2] || '').localeCompare(b[2] || '', 'ko'); })
+        : list;
+      for (var i = 0; i < sorted.length; i++) html += cardFor(sorted[i]);
     }
     listEl.innerHTML = html;
     if (!list.length){
@@ -1106,6 +1165,7 @@ body[data-tab="yoy"] #yoyPanel{display:block}
   }
   function renderYoy(){
     S.yoyTab = 'missing';
+    if ($('sortPills')) $('sortPills').hidden = true;
     var d = S.yoyData;
     var base = d ? yoyBase(d.schools) : [];
     var subs = (d && d.subjects) || [];
@@ -1358,6 +1418,15 @@ body[data-tab="yoy"] #yoyPanel{display:block}
     $('favBtn').addEventListener('click', function(){
       S.favOnly = !S.favOnly;
       saveFilters(); renderAll();
+    });
+
+    $('sortPills').addEventListener('click', function(ev){
+      var b = ev.target.closest('[data-sort]');
+      if (!b) return;
+      var v = b.getAttribute('data-sort');
+      if (v === S.sort) return;
+      S.sort = v;
+      renderList();
     });
 
     $('subjectChips').addEventListener('click', function(ev){
