@@ -879,8 +879,11 @@ body[data-tab="yoy"] #yoyPanel{display:block}
       var it = g.items[i];
       if (it[5] === 0) openCnt += 1;
       else if (it[5] === 1) soonCnt += 1;
-      var sn = subjectName(it[11]);
-      if (sn && !seen.has(sn)){ seen.add(sn); subjs.push(sn); }
+      var nsubs = noticeSubjects(it);
+      for (var k = 0; k < nsubs.length; k++){
+        var sn = subjectName(nsubs[k]);
+        if (sn && !seen.has(sn)){ seen.add(sn); subjs.push(sn); }
+      }
     }
     var subjText = subjs.slice(0, 4).join(', ') + (subjs.length > 4 ? ' 외 ' + (subjs.length - 4) : '');
     var locText = schoolLocText(schoolInfoOf(g.school));
@@ -893,7 +896,7 @@ body[data-tab="yoy"] #yoyPanel{display:block}
     var body = '';
     if (open){
       var cards = '';
-      for (var j = 0; j < g.items.length; j++) cards += cardHTML(g.items[j]);
+      for (var j = 0; j < g.items.length; j++) cards += cardFor(g.items[j]);
       body = '<div class="sg-body">' + cards + '</div>';
     }
     return '' +
@@ -920,7 +923,7 @@ body[data-tab="yoy"] #yoyPanel{display:block}
     var listEl = $('list');
     var emptyEl = $('empty');
     var html = '';
-    var grouped = (S.tab === 'hub' && S.subject === -1);
+    var grouped = ((S.tab === 'hub' || S.tab === 'after') && S.subject === -1);
     var schoolCount = 0;
     if (grouped){
       var groups = groupBySchool(list);
