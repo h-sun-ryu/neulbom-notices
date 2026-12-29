@@ -1,7 +1,7 @@
 {
  "_note": "update_data.py 상태 캐시 — 공고별 상세(요일·첨부 목록)와 첨부 추출 결과. 직접 고치지 않아도 된다.",
  "heur_version": 11,
- "after_heur_version": 4,
+ "after_heur_version": 5,
  "hub": {
   "2B377354FF6411F1B48BF220EF1D716C": {
    "days": "12",
@@ -14930,7 +14930,7 @@
     "url": "https://after.gen.go.kr/index.php?cate=003001001001&currentPage=1&productSeq=0&menu=0&sub=0&sh=&shc=&mode=&type=view&num=11060"
    },
    "f": {
-    "v": 4,
+    "v": 5,
     "subjects": [
      1,
      7,
@@ -14944,7 +14944,14 @@
     "result": "2027.1.14 16:00",
     "days": "12345",
     "n_files": 1,
-    "error": ""
+    "error": "",
+    "subj_days": {
+     "1": "1234",
+     "7": "24",
+     "12": "35",
+     "10": "35",
+     "16": "24"
+    }
    },
    "ts": 1798087859.4747202
   },
@@ -14966,7 +14973,7 @@
     "url": "https://after.gen.go.kr/index.php?cate=003001001001&currentPage=1&productSeq=0&menu=0&sub=0&sh=&shc=&mode=&type=view&num=11058"
    },
    "f": {
-    "v": 4,
+    "v": 5,
     "subjects": [
      7,
      8,
@@ -14980,7 +14987,12 @@
     "result": "2027.1.8",
     "days": "12345",
     "n_files": 1,
-    "error": ""
+    "error": "",
+    "subj_days": {
+     "17": "1234",
+     "7": "24",
+     "11": "135"
+    }
    },
    "ts": 1798087859.5511258
   },
@@ -15002,7 +15014,7 @@
     "url": "https://after.gen.go.kr/index.php?cate=003001001001&currentPage=1&productSeq=0&menu=0&sub=0&sh=&shc=&mode=&type=view&num=11055"
    },
    "f": {
-    "v": 4,
+    "v": 5,
     "subjects": [
      21
     ],
@@ -15012,7 +15024,10 @@
     "result": "2027.1.11",
     "days": "24",
     "n_files": 1,
-    "error": ""
+    "error": "",
+    "subj_days": {
+     "20": "24"
+    }
    },
    "ts": 1798087859.628558
   },
@@ -15034,7 +15049,7 @@
     "url": "https://after.gen.go.kr/index.php?cate=003001001001&currentPage=1&productSeq=0&menu=0&sub=0&sh=&shc=&mode=&type=view&num=11054"
    },
    "f": {
-    "v": 4,
+    "v": 5,
     "subjects": [
      7,
      9,
@@ -15050,7 +15065,16 @@
     "result": "2027.1.13 12:00",
     "days": "1234",
     "n_files": 1,
-    "error": ""
+    "error": "",
+    "subj_days": {
+     "17": "13",
+     "7": "13",
+     "14": "13",
+     "11": "24",
+     "15": "24",
+     "9": "24",
+     "20": "24"
+    }
    },
    "ts": 1798087859.7004702
   },
@@ -15072,7 +15096,7 @@
     "url": "https://after.gen.go.kr/index.php?cate=003001001001&currentPage=1&productSeq=0&menu=0&sub=0&sh=&shc=&mode=&type=view&num=11053"
    },
    "f": {
-    "v": 4,
+    "v": 5,
     "subjects": [
      0,
      1,
@@ -15086,7 +15110,13 @@
     "result": "2027.1.6",
     "days": "12345",
     "n_files": 1,
-    "error": ""
+    "error": "",
+    "subj_days": {
+     "12": "13",
+     "0": "24",
+     "10": "35",
+     "1": "2345"
+    }
    },
    "ts": 1798087859.77317
   },
@@ -15108,7 +15138,7 @@
     "url": "https://after.gen.go.kr/index.php?cate=003001001001&currentPage=1&productSeq=0&menu=0&sub=0&sh=&shc=&mode=&type=view&num=11052"
    },
    "f": {
-    "v": 4,
+    "v": 5,
     "subjects": [
      10
     ],
@@ -15118,7 +15148,10 @@
     "result": "2027.1.5 16:00",
     "days": "24",
     "n_files": 1,
-    "error": ""
+    "error": "",
+    "subj_days": {
+     "10": "24"
+    }
    },
    "ts": 1798087859.8480015
   },
@@ -15140,7 +15173,7 @@
     "url": "https://after.gen.go.kr/index.php?cate=003001001001&currentPage=1&productSeq=0&menu=0&sub=0&sh=&shc=&mode=&type=view&num=11051"
    },
    "f": {
-    "v": 4,
+    "v": 5,
     "subjects": [
      15
     ],
@@ -15150,7 +15183,10 @@
     "result": "2027.1.6 16:00",
     "days": "12345",
     "n_files": 1,
-    "error": ""
+    "error": "",
+    "subj_days": {
+     "15": "24"
+    }
    },
    "ts": 1798087859.91567
   },
@@ -15172,7 +15208,7 @@
     "url": "https://after.gen.go.kr/index.php?cate=003001001001&currentPage=1&productSeq=0&menu=0&sub=0&sh=&shc=&mode=&type=view&num=11050"
    },
    "f": {
-    "v": 4,
+    "v": 5,
     "subjects": [
      9
     ],
@@ -15182,7 +15218,10 @@
     "result": "2026.12.30",
     "days": "13",
     "n_files": 1,
-    "error": ""
+    "error": "",
+    "subj_days": {
+     "8": "13"
+    }
    },
    "ts": 1798087859.982517
   },
@@ -15204,7 +15243,7 @@
     "url": "https://after.gen.go.kr/index.php?cate=003001001001&currentPage=1&productSeq=0&menu=0&sub=0&sh=&shc=&mode=&type=view&num=11049"
    },
    "f": {
-    "v": 4,
+    "v": 5,
     "subjects": [
      8,
      9,
@@ -15220,7 +15259,16 @@
     "result": "2027.1.6 14:00",
     "days": "123457",
     "n_files": 1,
-    "error": ""
+    "error": "",
+    "subj_days": {
+     "14": "13",
+     "9": "13",
+     "12": "24",
+     "8": "24",
+     "16": "24",
+     "10": "24",
+     "11": "12345"
+    }
    },
    "ts": 1798087860.055332
   },
@@ -15242,7 +15290,7 @@
     "url": "https://after.gen.go.kr/index.php?cate=003001001001&currentPage=1&productSeq=0&menu=0&sub=0&sh=&shc=&mode=&type=view&num=11048"
    },
    "f": {
-    "v": 4,
+    "v": 5,
     "subjects": [
      0,
      5,
@@ -15259,7 +15307,17 @@
     "result": "2027.1.18 14:00",
     "days": "12345",
     "n_files": 1,
-    "error": ""
+    "error": "",
+    "subj_days": {
+     "0": "13",
+     "11": "1234",
+     "14": "13",
+     "5": "24",
+     "7": "24",
+     "8": "13",
+     "20": "5",
+     "9": "5"
+    }
    },
    "ts": 1798087860.1278088
   },
@@ -15281,7 +15339,7 @@
     "url": "https://after.gen.go.kr/index.php?cate=003001001001&currentPage=1&productSeq=0&menu=0&sub=0&sh=&shc=&mode=&type=view&num=11047"
    },
    "f": {
-    "v": 4,
+    "v": 5,
     "subjects": [
      11,
      12
@@ -15292,7 +15350,11 @@
     "result": "2027.1.5",
     "days": "245",
     "n_files": 1,
-    "error": ""
+    "error": "",
+    "subj_days": {
+     "12": "24",
+     "11": "5"
+    }
    },
    "ts": 1798087860.194885
   },
@@ -15314,7 +15376,7 @@
     "url": "https://after.gen.go.kr/index.php?cate=003001001001&currentPage=1&productSeq=0&menu=0&sub=0&sh=&shc=&mode=&type=view&num=11046"
    },
    "f": {
-    "v": 4,
+    "v": 5,
     "subjects": [
      7,
      11,
@@ -15327,7 +15389,13 @@
     "result": "2027.1.7 11:00",
     "days": "12345",
     "n_files": 1,
-    "error": ""
+    "error": "",
+    "subj_days": {
+     "11": "12345",
+     "7": "35",
+     "12": "24",
+     "14": "24"
+    }
    },
    "ts": 1798087875.613681
   },
@@ -15349,7 +15417,7 @@
     "url": "https://after.gen.go.kr/index.php?cate=003001001001&currentPage=1&productSeq=0&menu=0&sub=0&sh=&shc=&mode=&type=view&num=11045"
    },
    "f": {
-    "v": 4,
+    "v": 5,
     "subjects": [
      15
     ],
@@ -15359,7 +15427,10 @@
     "result": "2027.1.4 15:00",
     "days": "24",
     "n_files": 1,
-    "error": ""
+    "error": "",
+    "subj_days": {
+     "15": "24"
+    }
    },
    "ts": 1798087875.6936436
   },
@@ -15381,7 +15452,7 @@
     "url": "https://after.gen.go.kr/index.php?cate=003001001001&currentPage=1&productSeq=0&menu=0&sub=0&sh=&shc=&mode=&type=view&num=11044"
    },
    "f": {
-    "v": 4,
+    "v": 5,
     "subjects": [
      11
     ],
@@ -15391,7 +15462,8 @@
     "result": "2027.1.6",
     "days": "",
     "n_files": 1,
-    "error": ""
+    "error": "",
+    "subj_days": {}
    },
    "ts": 1798087875.7612476
   },
@@ -15413,7 +15485,7 @@
     "url": "https://after.gen.go.kr/index.php?cate=003001001001&currentPage=1&productSeq=0&menu=0&sub=0&sh=&shc=&mode=&type=view&num=11043"
    },
    "f": {
-    "v": 4,
+    "v": 5,
     "subjects": [
      9
     ],
@@ -15423,7 +15495,10 @@
     "result": "2026.12.31 14:00",
     "days": "34",
     "n_files": 1,
-    "error": ""
+    "error": "",
+    "subj_days": {
+     "9": "34"
+    }
    },
    "ts": 1798087875.8276534
   },
@@ -15445,7 +15520,7 @@
     "url": "https://after.gen.go.kr/index.php?cate=003001001001&currentPage=1&productSeq=0&menu=0&sub=0&sh=&shc=&mode=&type=view&num=11042"
    },
    "f": {
-    "v": 4,
+    "v": 5,
     "subjects": [
      0,
      5,
@@ -15467,7 +15542,22 @@
     "result": "2027.1.7 10:30",
     "days": "12345",
     "n_files": 1,
-    "error": ""
+    "error": "",
+    "subj_days": {
+     "5": "1",
+     "11": "1",
+     "0": "1",
+     "15": "1",
+     "19": "1",
+     "9": "24",
+     "7": "24",
+     "8": "2345",
+     "14": "24",
+     "17": "35",
+     "10": "35",
+     "12": "35",
+     "16": "35"
+    }
    },
    "ts": 1798087875.9039938
   },
@@ -15494,7 +15584,7 @@
     "url": "https://after.gen.go.kr/index.php?cate=003001001001&currentPage=1&productSeq=0&menu=0&sub=0&sh=&shc=&mode=&type=view&num=11041"
    },
    "f": {
-    "v": 4,
+    "v": 5,
     "subjects": [
      5,
      7,
@@ -15510,7 +15600,16 @@
     "result": "2027.1.11 16:00",
     "days": "12345",
     "n_files": 2,
-    "error": ""
+    "error": "",
+    "subj_days": {
+     "20": "1",
+     "11": "2345",
+     "10": "35",
+     "5": "24",
+     "14": "24",
+     "12": "35",
+     "7": "35"
+    }
    },
    "ts": 1798087875.9828653
   },
@@ -15532,7 +15631,7 @@
     "url": "https://after.gen.go.kr/index.php?cate=003001001001&currentPage=1&productSeq=0&menu=0&sub=0&sh=&shc=&mode=&type=view&num=11040"
    },
    "f": {
-    "v": 4,
+    "v": 5,
     "subjects": [
      0,
      5,
@@ -15550,7 +15649,18 @@
     "result": "2027.1.6 17:00",
     "days": "12345",
     "n_files": 1,
-    "error": ""
+    "error": "",
+    "subj_days": {
+     "0": "13",
+     "14": "13",
+     "15": "35",
+     "11": "35",
+     "5": "24",
+     "12": "24",
+     "10": "24",
+     "9": "13",
+     "8": "5"
+    }
    },
    "ts": 1798087876.0575404
   },
@@ -15572,7 +15682,7 @@
     "url": "https://after.gen.go.kr/index.php?cate=003001001001&currentPage=1&productSeq=0&menu=0&sub=0&sh=&shc=&mode=&type=view&num=11061"
    },
    "f": {
-    "v": 4,
+    "v": 5,
     "subjects": [
      17
     ],
@@ -15582,7 +15692,10 @@
     "result": "2027.1.4 15:00",
     "days": "24",
     "n_files": 1,
-    "error": ""
+    "error": "",
+    "subj_days": {
+     "17": "24"
+    }
    },
    "ts": 1798257975.2516968
   },
@@ -15604,7 +15717,7 @@
     "url": "https://after.gen.go.kr/index.php?cate=003001001001&currentPage=1&productSeq=0&menu=0&sub=0&sh=&shc=&mode=&type=view&num=11062"
    },
    "f": {
-    "v": 4,
+    "v": 5,
     "subjects": [
      11,
      20
@@ -15615,7 +15728,11 @@
     "result": "2027.1.7 15:00",
     "days": "123456",
     "n_files": 1,
-    "error": ""
+    "error": "",
+    "subj_days": {
+     "20": "1",
+     "11": "123456"
+    }
    },
    "ts": 1798493324.5933533
   }

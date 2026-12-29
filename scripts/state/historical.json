@@ -7654,7 +7654,24 @@
     }
    ],
    "url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttInfo.do?mi=14192&bbsId=14192&nttSn=1801337560",
-   "board_url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttList.do?mi=14192&bbsId=14192"
+   "board_url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttList.do?mi=14192&bbsId=14192",
+   "subj_days": {
+    "1": "1234",
+    "2": "12345",
+    "0": "234",
+    "4": "12",
+    "9": "123456",
+    "11": "123456",
+    "10": "24",
+    "8": "234",
+    "7": "12345",
+    "17": "135",
+    "6": "24",
+    "16": "24",
+    "15": "134",
+    "12": "145",
+    "14": "24"
+   }
   },
   {
    "id": "j_hsed_1801335497",
@@ -7690,7 +7707,8 @@
     }
    ],
    "url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttInfo.do?mi=14192&bbsId=14192&nttSn=1801335497",
-   "board_url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttList.do?mi=14192&bbsId=14192"
+   "board_url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttList.do?mi=14192&bbsId=14192",
+   "subj_days": {}
   },
   {
    "id": "j_hsed_1801331641",
@@ -7717,7 +7735,11 @@
     }
    ],
    "url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttInfo.do?mi=14192&bbsId=14192&nttSn=1801331641",
-   "board_url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttList.do?mi=14192&bbsId=14192"
+   "board_url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttList.do?mi=14192&bbsId=14192",
+   "subj_days": {
+    "17": "34",
+    "15": "12345"
+   }
   },
   {
    "id": "j_hsed_1801331394",
@@ -7743,7 +7765,10 @@
     }
    ],
    "url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttInfo.do?mi=14192&bbsId=14192&nttSn=1801331394",
-   "board_url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttList.do?mi=14192&bbsId=14192"
+   "board_url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttList.do?mi=14192&bbsId=14192",
+   "subj_days": {
+    "7": "23"
+   }
   },
   {
    "id": "j_hsed_1801330150",
@@ -7769,7 +7794,10 @@
     }
    ],
    "url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttInfo.do?mi=14192&bbsId=14192&nttSn=1801330150",
-   "board_url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttList.do?mi=14192&bbsId=14192"
+   "board_url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttList.do?mi=14192&bbsId=14192",
+   "subj_days": {
+    "9": "124"
+   }
   },
   {
    "id": "j_hsed_1801328215",
@@ -7797,7 +7825,11 @@
     }
    ],
    "url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttInfo.do?mi=14192&bbsId=14192&nttSn=1801328215",
-   "board_url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttList.do?mi=14192&bbsId=14192"
+   "board_url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttList.do?mi=14192&bbsId=14192",
+   "subj_days": {
+    "9": "135",
+    "11": "123456"
+   }
   },
   {
    "id": "j_hsed_1801328212",
@@ -7824,7 +7856,10 @@
     }
    ],
    "url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttInfo.do?mi=14192&bbsId=14192&nttSn=1801328212",
-   "board_url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttList.do?mi=14192&bbsId=14192"
+   "board_url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttList.do?mi=14192&bbsId=14192",
+   "subj_days": {
+    "8": "234"
+   }
   },
   {
    "id": "j_hsed_1801327107",
@@ -7850,7 +7885,10 @@
     }
    ],
    "url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttInfo.do?mi=14192&bbsId=14192&nttSn=1801327107",
-   "board_url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttList.do?mi=14192&bbsId=14192"
+   "board_url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttList.do?mi=14192&bbsId=14192",
+   "subj_days": {
+    "9": "13"
+   }
   },
   {
    "id": "j_hsed_1801327012",
@@ -7876,7 +7914,10 @@
     }
    ],
    "url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttInfo.do?mi=14192&bbsId=14192&nttSn=1801327012",
-   "board_url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttList.do?mi=14192&bbsId=14192"
+   "board_url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttList.do?mi=14192&bbsId=14192",
+   "subj_days": {
+    "9": "5"
+   }
   },
   {
    "id": "j_hsed_1801326984",
@@ -7902,7 +7943,10 @@
     }
    ],
    "url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttInfo.do?mi=14192&bbsId=14192&nttSn=1801326984",
-   "board_url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttList.do?mi=14192&bbsId=14192"
+   "board_url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttList.do?mi=14192&bbsId=14192",
+   "subj_days": {
+    "11": "156"
+   }
   },
   {
    "id": "j_hsed_1801316535",
@@ -7928,7 +7972,10 @@
     }
    ],
    "url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttInfo.do?mi=14192&bbsId=14192&nttSn=1801316535",
-   "board_url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttList.do?mi=14192&bbsId=14192"
+   "board_url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttList.do?mi=14192&bbsId=14192",
+   "subj_days": {
+    "6": "12345"
+   }
   },
   {
    "id": "j_hsed_1801311886",
@@ -7954,7 +8001,10 @@
     }
    ],
    "url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttInfo.do?mi=14192&bbsId=14192&nttSn=1801311886",
-   "board_url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttList.do?mi=14192&bbsId=14192"
+   "board_url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttList.do?mi=14192&bbsId=14192",
+   "subj_days": {
+    "9": "3"
+   }
   },
   {
    "id": "j_jsed_1801335192",
@@ -7982,7 +8032,8 @@
     }
    ],
    "url": "https://jsed.jge.go.kr/jsed/na/ntt/selectNttInfo.do?mi=16631&bbsId=16748&nttSn=1801335192",
-   "board_url": "https://jsed.jge.go.kr/jsed/na/ntt/selectNttList.do?mi=16631&bbsId=16748"
+   "board_url": "https://jsed.jge.go.kr/jsed/na/ntt/selectNttList.do?mi=16631&bbsId=16748",
+   "subj_days": {}
   },
   {
    "id": "j_jsed_1801321596",
@@ -8008,7 +8059,10 @@
     }
    ],
    "url": "https://jsed.jge.go.kr/jsed/na/ntt/selectNttInfo.do?mi=16631&bbsId=16748&nttSn=1801321596",
-   "board_url": "https://jsed.jge.go.kr/jsed/na/ntt/selectNttList.do?mi=16631&bbsId=16748"
+   "board_url": "https://jsed.jge.go.kr/jsed/na/ntt/selectNttList.do?mi=16631&bbsId=16748",
+   "subj_days": {
+    "11": "1234"
+   }
   },
   {
    "id": "j_jsed_1801320024",
@@ -8034,7 +8088,10 @@
     }
    ],
    "url": "https://jsed.jge.go.kr/jsed/na/ntt/selectNttInfo.do?mi=16631&bbsId=16748&nttSn=1801320024",
-   "board_url": "https://jsed.jge.go.kr/jsed/na/ntt/selectNttList.do?mi=16631&bbsId=16748"
+   "board_url": "https://jsed.jge.go.kr/jsed/na/ntt/selectNttList.do?mi=16631&bbsId=16748",
+   "subj_days": {
+    "8": "5"
+   }
   },
   {
    "id": "j_gsed_1801332261",
@@ -8064,7 +8121,8 @@
     }
    ],
    "url": "https://gsed.jge.go.kr/gsed/na/ntt/selectNttInfo.do?mi=12900&bbsId=12900&nttSn=1801332261",
-   "board_url": "https://gsed.jge.go.kr/gsed/na/ntt/selectNttList.do?mi=12900&bbsId=12900"
+   "board_url": "https://gsed.jge.go.kr/gsed/na/ntt/selectNttList.do?mi=12900&bbsId=12900",
+   "subj_days": {}
   },
   {
    "id": "j_njed_1801339878",
@@ -8090,7 +8148,10 @@
     }
    ],
    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=11822&bbsId=11822&nttSn=1801339878",
-   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822"
+   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822",
+   "subj_days": {
+    "9": "4"
+   }
   },
   {
    "id": "j_njed_1801339835",
@@ -8133,7 +8194,23 @@
     }
    ],
    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=11822&bbsId=11822&nttSn=1801339835",
-   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822"
+   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822",
+   "subj_days": {
+    "11": "12345",
+    "19": "13",
+    "17": "14",
+    "7": "134",
+    "12": "235",
+    "10": "24",
+    "14": "14",
+    "2": "23",
+    "8": "12345",
+    "1": "24",
+    "15": "1245",
+    "6": "24",
+    "5": "3",
+    "9": "346"
+   }
   },
   {
    "id": "j_njed_1801338777",
@@ -8159,7 +8236,10 @@
     }
    ],
    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=11822&bbsId=11822&nttSn=1801338777",
-   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822"
+   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822",
+   "subj_days": {
+    "17": "2"
+   }
   },
   {
    "id": "j_njed_1801338562",
@@ -8188,7 +8268,13 @@
     }
    ],
    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=11822&bbsId=11822&nttSn=1801338562",
-   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822"
+   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822",
+   "subj_days": {
+    "17": "13",
+    "8": "24",
+    "9": "13",
+    "11": "35"
+   }
   },
   {
    "id": "j_njed_1801338034",
@@ -8214,7 +8300,10 @@
     }
    ],
    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=11822&bbsId=11822&nttSn=1801338034",
-   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822"
+   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822",
+   "subj_days": {
+    "11": "1"
+   }
   },
   {
    "id": "j_njed_1801336541",
@@ -8247,7 +8336,8 @@
     }
    ],
    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=11822&bbsId=11822&nttSn=1801336541",
-   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822"
+   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822",
+   "subj_days": {}
   },
   {
    "id": "j_njed_1801334874",
@@ -8274,7 +8364,10 @@
     }
    ],
    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=11822&bbsId=11822&nttSn=1801334874",
-   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822"
+   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822",
+   "subj_days": {
+    "11": "5"
+   }
   },
   {
    "id": "j_njed_1801332291",
@@ -8300,7 +8393,10 @@
     }
    ],
    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=11822&bbsId=11822&nttSn=1801332291",
-   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822"
+   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822",
+   "subj_days": {
+    "9": "5"
+   }
   },
   {
    "id": "j_njed_1801332175",
@@ -8327,7 +8423,12 @@
     }
    ],
    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=11822&bbsId=11822&nttSn=1801332175",
-   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822"
+   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822",
+   "subj_days": {
+    "8": "24",
+    "20": "234",
+    "17": "135"
+   }
   },
   {
    "id": "j_njed_1801332147",
@@ -8353,7 +8454,10 @@
     }
    ],
    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=11822&bbsId=11822&nttSn=1801332147",
-   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822"
+   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822",
+   "subj_days": {
+    "6": "135"
+   }
   },
   {
    "id": "j_njed_1801332125",
@@ -8382,7 +8486,13 @@
     }
    ],
    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=11822&bbsId=11822&nttSn=1801332125",
-   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822"
+   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822",
+   "subj_days": {
+    "9": "245",
+    "6": "3",
+    "7": "1",
+    "11": "3"
+   }
   },
   {
    "id": "j_njed_1801331874",
@@ -8418,7 +8528,12 @@
     }
    ],
    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=11822&bbsId=11822&nttSn=1801331874",
-   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822"
+   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822",
+   "subj_days": {
+    "9": "25",
+    "0": "134",
+    "7": "25"
+   }
   },
   {
    "id": "j_njed_1801331232",
@@ -8446,7 +8561,8 @@
     }
    ],
    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=11822&bbsId=11822&nttSn=1801331232",
-   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822"
+   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822",
+   "subj_days": {}
   },
   {
    "id": "j_njed_1801330096",
@@ -8486,7 +8602,28 @@
     }
    ],
    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=11822&bbsId=11822&nttSn=1801330096",
-   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822"
+   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822",
+   "subj_days": {
+    "1": "12345",
+    "14": "12345",
+    "9": "123456",
+    "0": "1235",
+    "12": "12345",
+    "11": "123456",
+    "19": "13",
+    "17": "1234",
+    "7": "12345",
+    "10": "12345",
+    "2": "12345",
+    "6": "124",
+    "8": "12345",
+    "16": "12345",
+    "15": "1245",
+    "5": "135",
+    "3": "24",
+    "20": "3",
+    "4": "35"
+   }
   },
   {
    "id": "j_njed_1801313372",
@@ -8512,7 +8649,8 @@
     }
    ],
    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=11822&bbsId=11822&nttSn=1801313372",
-   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822"
+   "board_url": "https://njed.jge.go.kr/njed/na/ntt/selectNttList.do?mi=11822&bbsId=11822",
+   "subj_days": {}
   },
   {
    "id": "j_dyed_1801336532",
@@ -8538,7 +8676,8 @@
     }
    ],
    "url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttInfo.do?mi=12558&bbsId=12558&nttSn=1801336532",
-   "board_url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttList.do?mi=12558&bbsId=12558"
+   "board_url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttList.do?mi=12558&bbsId=12558",
+   "subj_days": {}
   },
   {
    "id": "j_dyed_1801335267",
@@ -8564,7 +8703,10 @@
     }
    ],
    "url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttInfo.do?mi=12558&bbsId=12558&nttSn=1801335267",
-   "board_url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttList.do?mi=12558&bbsId=12558"
+   "board_url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttList.do?mi=12558&bbsId=12558",
+   "subj_days": {
+    "9": "24"
+   }
   },
   {
    "id": "j_dyed_1801333297",
@@ -8591,7 +8733,10 @@
     }
    ],
    "url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttInfo.do?mi=12558&bbsId=12558&nttSn=1801333297",
-   "board_url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttList.do?mi=12558&bbsId=12558"
+   "board_url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttList.do?mi=12558&bbsId=12558",
+   "subj_days": {
+    "10": "4"
+   }
   },
   {
    "id": "j_dyed_1801329578",
@@ -8617,7 +8762,8 @@
     }
    ],
    "url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttInfo.do?mi=12558&bbsId=12558&nttSn=1801329578",
-   "board_url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttList.do?mi=12558&bbsId=12558"
+   "board_url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttList.do?mi=12558&bbsId=12558",
+   "subj_days": {}
   },
   {
    "id": "j_dyed_1801328686",
@@ -8645,7 +8791,12 @@
     }
    ],
    "url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttInfo.do?mi=12558&bbsId=12558&nttSn=1801328686",
-   "board_url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttList.do?mi=12558&bbsId=12558"
+   "board_url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttList.do?mi=12558&bbsId=12558",
+   "subj_days": {
+    "9": "145",
+    "5": "1",
+    "1": "2"
+   }
   },
   {
    "id": "j_dyed_1801328658",
@@ -8672,7 +8823,10 @@
     }
    ],
    "url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttInfo.do?mi=12558&bbsId=12558&nttSn=1801328658",
-   "board_url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttList.do?mi=12558&bbsId=12558"
+   "board_url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttList.do?mi=12558&bbsId=12558",
+   "subj_days": {
+    "11": "24"
+   }
   },
   {
    "id": "j_dyed_1801326279",
@@ -8700,7 +8854,11 @@
     }
    ],
    "url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttInfo.do?mi=12558&bbsId=12558&nttSn=1801326279",
-   "board_url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttList.do?mi=12558&bbsId=12558"
+   "board_url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttList.do?mi=12558&bbsId=12558",
+   "subj_days": {
+    "13": "14",
+    "7": "5"
+   }
   },
   {
    "id": "j_dyed_1801325617",
@@ -8744,7 +8902,13 @@
     }
    ],
    "url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttInfo.do?mi=12558&bbsId=12558&nttSn=1801325617",
-   "board_url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttList.do?mi=12558&bbsId=12558"
+   "board_url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttList.do?mi=12558&bbsId=12558",
+   "subj_days": {
+    "14": "35",
+    "9": "3",
+    "7": "45",
+    "8": "24"
+   }
   },
   {
    "id": "j_dyed_1801315012",
@@ -8771,7 +8935,12 @@
     }
    ],
    "url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttInfo.do?mi=12558&bbsId=12558&nttSn=1801315012",
-   "board_url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttList.do?mi=12558&bbsId=12558"
+   "board_url": "https://dyed.jne.go.kr/dyed/na/ntt/selectNttList.do?mi=12558&bbsId=12558",
+   "subj_days": {
+    "2": "5",
+    "7": "4",
+    "4": "4"
+   }
   }
  ],
  "jne_updated_ts": 1798198474.0140772,
