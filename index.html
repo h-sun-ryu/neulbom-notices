@@ -127,6 +127,8 @@ h1{margin:0;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-.02e
   transition:transform .12s ease-out, border-color .12s ease-out;
 }
 .stat:active{transform:scale(.97)}
+#stats .stat{cursor:default}
+#stats .stat:active{transform:none}
 .stat b{display:block;font-size:21px;font-weight:700;line-height:1.15;letter-spacing:-.02em}
 .stat span{display:block;margin-top:3px;font-size:12px;color:var(--quiet);font-weight:500}
 .stat.sel{border-color:var(--key)}
@@ -439,10 +441,10 @@ body[data-tab="yoy"] #yoyPanel{display:block}
   </section>
 
   <div class="stats" id="stats">
-    <button class="stat" type="button" data-status="all"><b id="statAll">–</b><span>전체</span></button>
-    <button class="stat" type="button" data-status="open"><b id="statOpen">–</b><span>모집중</span></button>
-    <button class="stat" type="button" data-status="soon"><b id="statSoon">–</b><span>모집예정</span></button>
-    <button class="stat" type="button" data-status="closed"><b id="statClosed">–</b><span>모집마감</span></button>
+    <div class="stat"><b id="statAll">–</b><span>전체</span></div>
+    <div class="stat"><b id="statOpen">–</b><span>모집중</span></div>
+    <div class="stat"><b id="statSoon">–</b><span>모집예정</span></div>
+    <div class="stat"><b id="statClosed">–</b><span>모집마감</span></div>
   </div>
 
   <div class="regbar" id="regbar">
@@ -736,15 +738,6 @@ body[data-tab="yoy"] #yoyPanel{display:block}
     $('statOpen').textContent = nfmt(c[0]);
     $('statSoon').textContent = nfmt(c[1]);
     $('statClosed').textContent = nfmt(c[2]);
-    var btnShader = function(key, active){
-      var btns = document.querySelectorAll('#stats .stat');
-      for (var i = 0; i < btns.length; i++){
-        var st = btns[i].getAttribute('data-status');
-        var on = (st === 'all' && (S.status === 'all' || S.status === 'active')) || st === S.status;
-        btns[i].classList.toggle('sel', on && st !== 'all');
-      }
-    };
-    btnShader();
   }
 
   function renderSubjects(){
@@ -1437,15 +1430,6 @@ body[data-tab="yoy"] #yoyPanel{display:block}
       var b = ev.target.closest('[data-tab]');
       if (!b) return;
       switchTab(b.getAttribute('data-tab'));
-    });
-
-    $('stats').addEventListener('click', function(ev){
-      var b = ev.target.closest('.stat');
-      if (!b) return;
-      var st = b.getAttribute('data-status');
-      if (st === 'open' || st === 'soon' || st === 'closed') S.status = (S.status === st) ? 'active' : st;
-      else S.status = (S.status === 'all') ? 'active' : 'all';
-      saveFilters(); renderAll();
     });
 
     $('regionSeg').addEventListener('click', function(ev){
