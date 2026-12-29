@@ -1662,9 +1662,32 @@ body[data-tab="yoy"] #yoyPanel{display:block}
     }
   }
 
+  function trackVisit(){
+    try {
+      var ns = 'neulbom-hsr-9a592f20';
+      var day = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+      var hit = function(key){
+        fetch('https://abacus.jasoncameron.dev/hit/' + ns + '/' + key, { mode: 'cors', keepalive: true }).catch(function(){});
+      };
+      hit('views-' + day);
+      hit('views-total');
+      var uvDayKey = 'neulbom_uv_day';
+      var uvAllKey = 'neulbom_uv_all';
+      if (localStorage.getItem(uvDayKey) !== day){
+        localStorage.setItem(uvDayKey, day);
+        hit('uv-' + day);
+      }
+      if (!localStorage.getItem(uvAllKey)){
+        localStorage.setItem(uvAllKey, day);
+        hit('uv-total');
+      }
+    } catch(e){}
+  }
+
   initTheme();
   bindEvents();
   boot();
+  trackVisit();
 })();
 </script>
 </body>
