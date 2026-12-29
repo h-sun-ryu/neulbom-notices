@@ -76,7 +76,7 @@ AFTER_BASE = "https://after.gen.go.kr"
 AFTER_CATE = "003001001001"
 AFTER_SINCE = "2026-12-14"       # 등록일 이 날 이후 공고만 모은다
 AFTER_TTL_SECONDS = 30 * 60
-AFTER_HEUR_VERSION = 4
+AFTER_HEUR_VERSION = 5
 STATUS_NAMES = ["모집중", "모집예정", "모집마감"]
 STATUS_FROM_TEXT = {"모집중": 0, "모집예정": 1, "모집대기": 1, "모집마감": 2, "마감": 2,
                     "선정완료": 2, "종료": 2}
@@ -1240,6 +1240,180 @@ def after_days_from_text(text):
     return "".join(str(x) for x in sorted(nums)) or None
 
 
+def _strip_date_days(s):
+    """Date notations like '2026.12.21.(월)' or '3월' must not count as class days."""
+    sp = r"[ \t]*"
+    s = re.sub(r"\d{1,4}" + sp + r"[./\-]" + sp + r"\d{1,2}" + sp + r"[./\-]" + sp + r"\d{1,2}" + sp + r"\.?" + sp
+               + r"(?:\(\s*[월화수목금토일]\s*\))?", " ", s)
+    s = re.sub(r"\d{1,4}" + sp + r"년" + sp + r"\d{1,2}" + sp + r"월" + sp + r"\d{1,2}" + sp + r"일" + sp
+               + r"(?:\(\s*[월화수목금토일]\s*\))?", " ", s)
+    s = re.sub(r"\d{1,2}" + sp + r"월" + sp + r"\d{1,2}" + sp + r"일" + sp
+               + r"(?:\(\s*[월화수목금토일]\s*\))?", " ", s)
+    s = re.sub(r"\d{1,2}" + sp + r"\." + sp + r"\d{1,2}" + sp + r"\.?" + sp
+               + r"(?:\(\s*[월화수목금토일]\s*\))?", " ", s)
+    s = re.sub(r"\d{1,2}" + sp + r"월", " ", s)
+    return s
+
+
+def _days_in_fragment(seg):
+    """수업 요일 문자(월, 화목, 월·수, 월~금 등)를 숫자 문자열로 뽑는다."""
+    s = _strip_date_days(seg or "")
+    nums = set()
+    # ranges: 월~금, 월-금, 월=금
+    s = re.sub(r"(?<![가-힣0-9])([월화수목금토일])\s*=\s*([월화수목금토일])(?![가-힣0-9])", r"\1~\2", s)
+    for m in re.finditer(r"(?<![가-힣0-9])([월화수목금토일])\s*[~\-–∼]\s*([월화수목금토일])(?![가-힣0-9])", s):
+        a = DAY_ORDER.find(m.group(1))
+        b = DAY_ORDER.find(m.group(2))
+        if 0 <= a <= b:
+            nums.update(range(a + 1, b + 2))
+    s = re.sub(r"(?<![가-힣0-9])([월화수목금토일])\s*[~\-–∼]\s*([월화수목금토일])(?![가-힣0-9])", " ", s)
+    # compact runs: 화목, 월수금
+    for m in re.finditer(r"(?<![가-힣0-9])([월화수목금토일]{2,7})(?![가-힣0-9])", s):
+        for c in m.group(1):
+            if c in DAY_NUM:
+                nums.add(DAY_NUM[c])
+    s = re.sub(r"(?<![가-힣0-9])[월화수목금토일]{2,7}(?![가-힣0-9])", " ", s)
+    # separated runs: 월, 수 / 월·수 / 월/수 / 월.목
+    for m in re.finditer(r"(?<![가-힣0-9])([월화수목금토일])((?:\s*[,/·ㆍ및.]\s*[월화수목금토일])+)(?![가-힣0-9])", s):
+        for c in m.group(0):
+            if c in DAY_NUM:
+                nums.add(DAY_NUM[c])
+    s = re.sub(r"(?<![가-힣0-9])([월화수목금토일])((?:\s*[,/·ㆍ및.]\s*[월화수목금토일])+)(?![가-힣0-9])", " ", s)
+    # '월요일' style
+    for m in re.finditer(r"(?<![가-힣0-9])([월화수목금토일])요일", s):
+        nums.add(DAY_NUM[m.group(1)])
+    s = re.sub(r"(?<![가-힣0-9])([월화수목금토일])요일", " ", s)
+    # single day tokens with context (alone on a line, or next to a time/교시)
+    for m in re.finditer(r"(?<![가-힣0-9])([월화수목금토일])(?![가-힣0-9])", s):
+        c = m.group(1)
+        ls = s.rfind("\n", 0, m.start()) + 1
+        le = s.find("\n", m.end())
+        if le < 0:
+            le = len(s)
+        line = s[ls:le].strip()
+        after = s[m.end():m.end() + 14]
+        before = s[max(0, m.start() - 5):m.start()]
+        ok = False
+        if line in (c, "(" + c + ")", c + "요일", "(" + c + ")요일"):
+            ok = True
+        elif re.match(r"^\s*[)]?\s*(?:요일|[(]?\s*\d{1,2}\s*(?:[:시]|[-~–]\s*\d{1,2}\s*교시|[-~–]\s*\d{1,2}|[시교]))", after):
+            ok = True
+        elif re.match(r"^\s*\)", after) and re.search(r"회\s*\($", before):
+            ok = True
+        if ok:
+            nums.add(DAY_NUM[c])
+    return "".join(str(x) for x in sorted(nums))
+
+
+_SUBJ_DAYS_BOUNDARY_RE = re.compile(
+    r"^(?:\d+\s*[.)]\s*)?(?:계약\s*조건|계약\s*해지|추진\s*일정|제출\s*서류|평가\s*및|기타\s*사항|"
+    r"지원\s*조건|모집\s*분야|채용\s*분야|선정\s*분야|운영\s*조건|근무\s*조건)(?:\s|$)")
+_SUBJ_DAYS_DNUM_RE = re.compile(r"^\d{1,2}$")
+_SUBJ_DAYS_STOP_WORDS = ("학기중", "방학중", "학기", "방학", "돌봄", "맞춤형", "방과후", "비고", "모집인원")
+
+
+def _subj_days_row_start(lines, k):
+    """번호 줄(1, 2, ...) 다음에 프로그램명 같은 짧은 말이 오면 새 행으로 본다."""
+    if k >= len(lines):
+        return False
+    a = lines[k].strip()
+    if not _SUBJ_DAYS_DNUM_RE.match(a):
+        return False
+    if k + 1 >= len(lines):
+        return False
+    b = lines[k + 1].strip()
+    if not b or len(b) > 26:
+        return False
+    if _SUBJ_DAYS_DNUM_RE.match(b):
+        return False
+    if re.match(r"^\(?[월화수목금토일]\)?$", b):
+        return False
+    if re.match(r"^\d{1,2}:\d{2}", b):
+        return False
+    if re.match(r"^[\d,.]+", b):
+        return False
+    bb = re.sub(r"[\s()/,·ㆍ~\-및]", "", b)
+    if bb and all(ch in "월화수목금토일" for ch in bb):
+        return False
+    if re.match(r"^\(?[월화수목금토일]\)?(?:요일|\s|[,/·ㆍ.\-~]|\(|$|\d)", b):
+        return False
+    if re.match(r"^\d{1,2}\s*(?:부|반|회|명|시|분|초|개|원|%|,)", b):
+        return False
+    if re.match(r"^(?:오전|오후|매주|주\s*\d)", b):
+        return False
+    if re.sub(r"\s+", "", b) in _SUBJ_DAYS_STOP_WORDS:
+        return False
+    if not re.search(r"[가-힣]", b):
+        return False
+    return True
+
+
+def subj_days_from_text(text, max_lines=18):
+    """통합 공고 첨부의 부서/과목 줄 근처에서 과목별 수업 요일을 뽑는다.
+
+    반환: {str(subjIdx): dayDigits} (예: {"0": "1", "9": "24"}).
+    같은 과목 인덱스가 여러 부서(예: 토탈공예 A/B)로 나오면 요일을 합친다.
+    접수일 괄호 표기(2026.12.21.(월) 등)는 날짜로 지워서 오인하지 않는다.
+    """
+    t = norm_text(text or "")
+    if not t:
+        return {}
+    lines = t.split("\n")
+    # 뒤쪽 지원서 서식(성명 한글/한자 같은 칸)이 과목 단어로 잡히지 않게 잘라낸다
+    for _i, _ln in enumerate(lines):
+        if _i < 4:
+            continue
+        _r = _ln.strip()
+        if not _r:
+            continue
+        if (re.match(r"^\s*(?:[<〈\[]\s*)?(?:서식\s*\d|붙임\s*\d)", _r)
+                and ("제안서" in _r or "서식" in _r or "인적" in _r or _r[:1] in "<〈[")):
+            lines = lines[:_i]
+            break
+        if re.match(r"^\s*\d*\.?\s*인적\s*사항", _r):
+            lines = lines[:_i]
+            break
+    row_sub = {}
+    for i, ln in enumerate(lines):
+        raw = ln.strip()
+        if not raw or len(raw) > 40:
+            continue
+        if len(re.sub(r"\s+", "", raw)) > 22:
+            continue
+        if re.search(r"[:~]|\d{2,}|[.,]", raw):
+            continue
+        s = _after_token_subject(raw)
+        if s is not None and s in SUBJECTS:
+            row_sub[i] = SUBJECTS.index(s)
+    out = {}
+    for i in sorted(row_sub):
+        sidx = row_sub[i]
+        buf = [lines[i]]
+        j = i + 1
+        cnt = 0
+        while j < len(lines) and cnt < max_lines:
+            if j in row_sub:
+                break
+            raw = lines[j].strip()
+            if raw and _SUBJ_DAYS_BOUNDARY_RE.match(raw):
+                break
+            if _subj_days_row_start(lines, j):
+                break
+            if raw.startswith("※"):
+                break
+            buf.append(lines[j])
+            j += 1
+            cnt += 1
+        d = _days_in_fragment("\n".join(buf))
+        if d:
+            k = str(sidx)
+            if k in out:
+                out[k] = "".join(str(x) for x in sorted({int(c) for c in out[k]} | {int(c) for c in d}))
+            else:
+                out[k] = d
+    return out
+
+
 def _kst_today():
     return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
 
@@ -1614,8 +1788,9 @@ def process_after_notice(detail, session):
     result = f.get("result") or ""
     subjects = after_subjects(detail.get("title") or "", body, texts)
     days = after_days_from_text(combined) or ""
+    subj_days = subj_days_from_text(combined)
     return {"v": AFTER_HEUR_VERSION, "subjects": subjects, "rec": rec, "doc_result": doc_result,
-            "interview": interview, "result": result, "days": days,
+            "interview": interview, "result": result, "days": days, "subj_days": subj_days,
             "n_files": len(detail.get("atts") or []), "error": err}
 
 
@@ -1811,10 +1986,10 @@ def build_after_notices(after_rows, cache, today):
         status = after_status(start, end, today)
         subs = af.get("subjects") or [default_sub]
         primary = subs[0] if subs else default_sub
-        # 16(첨부 없음) · 17 과목들 · 18 등록일 · 19 서류발표
+        # 16(첨부 없음) · 17 과목들 · 18 등록일 · 19 서류발표 · 20 과목별 요일
         out.append([nid, title, school, "", 0, status, start, end, "", 0, 0, primary,
                     af.get("days") or "", rec, af.get("interview") or "", af.get("result") or "",
-                    [], subs, reg, af.get("doc_result") or ""])
+                    [], subs, reg, af.get("doc_result") or "", af.get("subj_days") or {}])
     return out
 
 
@@ -1830,7 +2005,7 @@ def build_jne_notices(hist):
         reg = d.get("region") or ""
         reg_idx = JNE_REGIONS.index(reg) if reg in JNE_REGIONS else -1
         subjs = d.get("subjects") or []
-        # 16(첨부 없음) · 17 과목들 · 18 등록일 · 19 서류발표 · 20 원문 URL
+        # 16(첨부 없음) · 17 과목들 · 18 등록일 · 19 서류발표 · 20 과목별 요일 · 21 원문 URL
         notices.append([
             nid,
             d.get("title") or "",
@@ -1850,6 +2025,7 @@ def build_jne_notices(hist):
             subjs,
             d.get("reg_date") or "",
             d.get("doc_result") or "",
+            d.get("subj_days") or {},
             d.get("url") or "",
         ])
     return notices

@@ -187,6 +187,9 @@ h1{margin:0;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-.02e
 .sort-pills[hidden]{display:none}
 .sort-btn{border:0;background:transparent;color:var(--quiet);font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;cursor:pointer;line-height:1;font-family:inherit;white-space:nowrap}
 .sort-btn.on{background:var(--accent);color:var(--on-key)}
+.frow-head{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.frow-head .flabel{width:auto;padding-top:0;margin:0}
+.frow.frow-col{flex-direction:column;align-items:stretch;gap:6px}
 .reg-date{
   display:inline-flex;align-items:center;
   padding:2px 6px;border-radius:999px;
@@ -433,8 +436,14 @@ body[data-tab="yoy"] #yoyPanel{display:block}
       <span class="flabel">과목</span>
       <div class="chips" id="yoySubjectChips"></div>
     </div>
-    <div class="frow">
-      <span class="flabel">요일</span>
+    <div class="frow frow-col">
+      <div class="frow-head">
+        <span class="flabel">요일</span>
+        <div class="sort-pills" id="yoyDayModePills" role="group" aria-label="요일 일치 방식">
+          <button class="sort-btn on" type="button" data-yoy-day-mode="any">포함</button>
+          <button class="sort-btn" type="button" data-yoy-day-mode="exact">딱 이 요일만</button>
+        </div>
+      </div>
       <div class="chips" id="yoyDayChips"></div>
     </div>
     <p class="yoy-note" id="yoyNote"></p>
@@ -465,8 +474,14 @@ body[data-tab="yoy"] #yoyPanel{display:block}
     <div class="chips" id="statusChips"></div>
   </div>
 
-  <div class="frow notice-frow">
-    <span class="flabel">요일</span>
+  <div class="frow frow-col notice-frow">
+    <div class="frow-head">
+      <span class="flabel">요일</span>
+      <div class="sort-pills" id="dayModePills" role="group" aria-label="요일 일치 방식">
+        <button class="sort-btn on" type="button" data-day-mode="any">포함</button>
+        <button class="sort-btn" type="button" data-day-mode="exact">딱 이 요일만</button>
+      </div>
+    </div>
     <div class="chips" id="dayChips"></div>
   </div>
 
@@ -510,10 +525,12 @@ body[data-tab="yoy"] #yoyPanel{display:block}
     yoyTab: 'missing',   // missing | posted
     yoySubject: -1,      // 예상 부서 과목 idx
     yoyDays: new Set(),  // 1..5 (작년 수업 요일)
+    yoyDayMode: 'any',   // any | exact
     region: -1,          // -1 전체, hub: 0 광주, 1 전남; jne: 0..4
     subject: -1,
     status: 'active',    // active | open | soon | closed | all
     days: new Set(),     // 1..7
+    dayMode: 'any',      // any | exact
     query: '',
     favOnly: false,
     sort: 'latest',
@@ -558,12 +575,12 @@ body[data-tab="yoy"] #yoyPanel{display:block}
   function saveFilters(){
     try {
       if (S.tab === 'yoy'){
-        sessionStorage.setItem(YOY_FILTER_KEY, JSON.stringify({yoyTab: S.yoyTab, yoySubject: S.yoySubject, yoyDays: Array.from(S.yoyDays), query: S.query}));
+        sessionStorage.setItem(YOY_FILTER_KEY, JSON.stringify({yoyTab: S.yoyTab, yoySubject: S.yoySubject, yoyDays: Array.from(S.yoyDays), yoyDayMode: S.yoyDayMode, query: S.query}));
         return;
       }
       sessionStorage.setItem(filterKey(), JSON.stringify({
         region: S.region, subject: S.subject, status: S.status,
-        days: Array.from(S.days), query: S.query, favOnly: S.favOnly
+        days: Array.from(S.days), dayMode: S.dayMode, query: S.query, favOnly: S.favOnly
       }));
     } catch(e){}
   }
@@ -576,6 +593,7 @@ body[data-tab="yoy"] #yoyPanel{display:block}
           if (fy.yoyTab === 'missing' || fy.yoyTab === 'posted') S.yoyTab = fy.yoyTab;
           if (typeof fy.yoySubject === 'number') S.yoySubject = fy.yoySubject;
           if (Array.isArray(fy.yoyDays)) S.yoyDays = new Set(fy.yoyDays.map(Number).filter(function(n){ return n >= 1 && n <= 5; }));
+          S.yoyDayMode = (fy.yoyDayMode === 'exact') ? 'exact' : 'any';
           if (typeof fy.query === 'string') S.query = fy.query;
         }
         return;
@@ -587,18 +605,21 @@ body[data-tab="yoy"] #yoyPanel{display:block}
       if (typeof f.subject === 'number') S.subject = f.subject;
       if (typeof f.status === 'string') S.status = f.status;
       if (Array.isArray(f.days)) S.days = new Set(f.days);
+      S.dayMode = (f.dayMode === 'exact') ? 'exact' : 'any';
       if (typeof f.query === 'string') S.query = f.query;
       S.favOnly = !!f.favOnly;
     } catch(e){}
   }
   function resetFilter(){
     S.region = -1; S.subject = -1; S.status = 'active';
-    S.days = new Set(); S.query = ''; S.favOnly = false;
-    S.yoyTab = 'missing'; S.yoySubject = -1; S.yoyDays = new Set();
+    S.days = new Set(); S.dayMode = 'any'; S.query = ''; S.favOnly = false;
+    S.yoyTab = 'missing'; S.yoySubject = -1; S.yoyDays = new Set(); S.yoyDayMode = 'any';
   }
 
   // ---------- notices helpers ----------
-  // notice tuple: [id,title,school,district,regionIdx,statusIdx,start,end,grades,cap,applied,subjIdx,days,rec,interview,result]
+  // notice tuple: [id,title,school,district,regionIdx,statusIdx,start,end,grades,cap,applied,subjIdx,days,rec,interview,result,atts,subs/doc_result,regDate,doc_result(after/jne),subj_days]
+  // subj_days (20, after/jne 통합 공고만): {과목인덱스: 요일숫자문자열}  예) {"0":"1","9":"24"}
+  // (전남 교육청 공고는 21번 슬롯에 원문 URL이 함께 들어간다)
   function daysText(digits){
     if (!digits) return '';
     var out = [];
@@ -617,10 +638,39 @@ body[data-tab="yoy"] #yoyPanel{display:block}
       default: return true;
     }
   }
+  function subjDaysOf(n){
+    if (!n || S.subject === -1) return '';
+    var sd = n[20];
+    if (sd && typeof sd === 'object'){
+      var v = sd[String(S.subject)];
+      if (typeof v === 'string' && v) return v;
+    }
+    return '';
+  }
+  function effDays(n){
+    return subjDaysOf(n) || (n && n[12]) || '';
+  }
   function dayPass(n){
     if (!S.days.size) return true;
-    var d = n[12];
+    var d = effDays(n);
     if (!d) return false;
+    if (S.dayMode === 'exact'){
+      var got = new Set();
+      for (var i = 0; i < d.length; i++){
+        var ch = +d[i];
+        if (ch >= 1 && ch <= 5) got.add(ch);
+        else if (ch === 6 || ch === 7) got.add('w');
+      }
+      var want = new Set();
+      S.days.forEach(function(x){
+        if (x >= 1 && x <= 5) want.add(x);
+        else if (x === 6 || x === 7) want.add('w');
+      });
+      if (got.size !== want.size) return false;
+      var ok = true;
+      want.forEach(function(x){ if (!got.has(x)) ok = false; });
+      return ok;
+    }
     for (var i = 0; i < d.length; i++) if (S.days.has(+d[i])) return true;
     return false;
   }
@@ -633,7 +683,7 @@ body[data-tab="yoy"] #yoyPanel{display:block}
     var subs = noticeSubjects(n).map(function(i){ return subjectName(i); }).join(' ');
     var si = schoolInfoOf(n[2]);
     var locHay = si ? [si[0], si[1], si[3]].filter(Boolean).join(' ') : '';
-    var hay = (n[1] + ' ' + n[2] + ' ' + n[3] + ' ' + subs + ' ' + (n[12] ? daysText(n[12]) : '') + ' ' + locHay);
+    var hay = (n[1] + ' ' + n[2] + ' ' + n[3] + ' ' + subs + ' ' + (effDays(n) ? daysText(effDays(n)) : '') + ' ' + locHay);
     return hay.toLowerCase().indexOf(q) !== -1;
   }
   // 광주 학교 메타: schools[학교명] = [구, 동, 학생수, 정식명(또는 null), 1학년반수, 2학년반수]
@@ -750,7 +800,6 @@ body[data-tab="yoy"] #yoyPanel{display:block}
     }
     var html = '<button class="chip' + (S.subject === -1 ? ' on' : '') + '" data-subj="-1" type="button"><span class="subj-lbl">전체</span></button>';
     for (var j = 0; j < counts.length; j++){
-      if (counts[j] === 0 && S.subject !== j) continue;
       html += '<button class="chip' + (S.subject === j ? ' on' : '') + '" data-subj="' + j + '" type="button">' +
               '<span class="subj-lbl">' + esc(subs[j]) + '</span><small>' + nfmt(counts[j]) + '</small></button>';
     }
@@ -778,6 +827,10 @@ body[data-tab="yoy"] #yoyPanel{display:block}
       html += '<button class="chip' + (on ? ' on' : '') + '" data-day="' + key + '" type="button">' + defs[i][1] + '</button>';
     }
     $('dayChips').innerHTML = html;
+    var mbs = document.querySelectorAll('#dayModePills [data-day-mode]');
+    for (var m = 0; m < mbs.length; m++){
+      mbs[m].classList.toggle('on', mbs[m].getAttribute('data-day-mode') === S.dayMode);
+    }
   }
 
   // ---------- rendering: cards ----------
@@ -796,7 +849,8 @@ body[data-tab="yoy"] #yoyPanel{display:block}
   var AFTER_VIEW_URL = 'https://after.gen.go.kr/index.php?cate=003001001001&currentPage=1&productSeq=0&menu=0&sub=0&sh=&shc=&mode=&type=view&num=';
   function sourceUrlOf(n){
     if (!n) return '';
-    if (n[20] && /^https?:/i.test(String(n[20]))) return String(n[20]);   // 전남 교육청: 수집한 원문 URL
+    if (n[21] && /^https?:/i.test(String(n[21]))) return String(n[21]);   // 전남 교육청: 수집한 원문 URL
+    if (typeof n[20] === 'string' && /^https?:/i.test(n[20])) return n[20];   // 예전 형식 호환
     var id = String(n[0] || '');
     if (/^a\d+$/.test(id)) return AFTER_VIEW_URL + id.slice(1);             // 신나는 방과후: a+글번호
     if (/^[0-9A-Fa-f]{16,40}$/.test(id)) return HUB_DETAIL_URL + encodeURIComponent(id);
@@ -845,10 +899,11 @@ body[data-tab="yoy"] #yoyPanel{display:block}
 
   function cardHTML(n){
     var id = n[0], title = n[1], school = n[2], district = n[3], reg = n[4], st = n[5];
-    var start = n[6], end = n[7], cap = n[9], applied = n[10], subj = n[11], days = n[12], regDate = n[18];
+    var start = n[6], end = n[7], cap = n[9], applied = n[10], subj = n[11], regDate = n[18];
     var fav = S.favs.has(id);
     var locText = schoolLocText(schoolInfoOf(school));
     var locHtml = locText ? '<div class="school-loc">' + esc(locText) + '</div>' : '';
+    var days = effDays(n);
     var daysHtml = days ? '<span class="q">·</span><span class="days">수업 ' + esc(daysText(days)) + '</span>' : '';
     return '' +
       '<article class="card" data-id="' + esc(id) + '">' +
@@ -883,7 +938,7 @@ body[data-tab="yoy"] #yoyPanel{display:block}
 
   // ---------- 신나는 방과후 card (multi-subject, 등록일) ----------
   function afterCardHTML(n){
-    var id = n[0], title = n[1], school = n[2], regName = n[3], st = n[5], start = n[6], end = n[7], days = n[12], reg = n[18];
+    var id = n[0], title = n[1], school = n[2], regName = n[3], st = n[5], start = n[6], end = n[7], days = effDays(n), reg = n[18];
     var subs = noticeSubjects(n);
     var fav = S.favs.has(id);
     var subjHtml = '';
@@ -1076,6 +1131,17 @@ body[data-tab="yoy"] #yoyPanel{display:block}
   }
   function yoyDayHit(digits){
     if (!digits || !S.yoyDays.size) return false;
+    if (S.yoyDayMode === 'exact'){
+      var got = new Set();
+      for (var i = 0; i < digits.length; i++){
+        var ch = +digits[i];
+        if (ch >= 1 && ch <= 5) got.add(ch);
+      }
+      if (got.size !== S.yoyDays.size) return false;
+      var ok = true;
+      S.yoyDays.forEach(function(x){ if (!got.has(x)) ok = false; });
+      return ok;
+    }
     for (var i = 0; i < digits.length; i++) if (S.yoyDays.has(+digits[i])) return true;
     return false;
   }
@@ -1175,6 +1241,10 @@ body[data-tab="yoy"] #yoyPanel{display:block}
       html += '<button class="chip' + (on ? ' on' : '') + '" data-yoy-day="' + key + '" type="button">' + defs[i][1] + '</button>';
     }
     $('yoyDayChips').innerHTML = html;
+    var mbs = document.querySelectorAll('#yoyDayModePills [data-yoy-day-mode]');
+    for (var m = 0; m < mbs.length; m++){
+      mbs[m].classList.toggle('on', mbs[m].getAttribute('data-yoy-day-mode') === S.yoyDayMode);
+    }
   }
   function renderYoyNote(){
     var d = S.yoyData, el = $('yoyNote');
@@ -1467,6 +1537,15 @@ body[data-tab="yoy"] #yoyPanel{display:block}
       saveFilters(); renderAll();
     });
 
+    $('dayModePills').addEventListener('click', function(ev){
+      var b = ev.target.closest('[data-day-mode]');
+      if (!b) return;
+      var m = b.getAttribute('data-day-mode');
+      if (m === S.dayMode) return;
+      S.dayMode = m;
+      saveFilters(); renderAll();
+    });
+
     $('dayChips').addEventListener('click', function(ev){
       var b = ev.target.closest('[data-day]');
       if (!b) return;
@@ -1519,6 +1598,15 @@ body[data-tab="yoy"] #yoyPanel{display:block}
       if (!b) return;
       yoyPickSubject(+b.getAttribute('data-yoy-subj'));
     });
+    $('yoyDayModePills').addEventListener('click', function(ev){
+      var b = ev.target.closest('[data-yoy-day-mode]');
+      if (!b) return;
+      var m = b.getAttribute('data-yoy-day-mode');
+      if (m === S.yoyDayMode) return;
+      S.yoyDayMode = m;
+      saveFilters(); renderYoy();
+    });
+
     $('yoyDayChips').addEventListener('click', function(ev){
       var b = ev.target.closest('[data-yoy-day]');
       if (!b) return;
