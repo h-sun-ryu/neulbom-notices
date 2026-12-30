@@ -1062,6 +1062,8 @@ def fetch_after_rows():
         if stop:
             break
         time.sleep(0.12)
+    if not rows:
+        raise RuntimeError("after_list returned 0 rows (site error or maintenance)")
     return rows
 
 def after_detail_url(num):
